@@ -7,45 +7,33 @@ CREATE TABLE IF NOT EXISTS things_to_buy (
 """
 
 insert_thing = """
-INSERT INTO things_to_buy (thing)
-VALUES (?)
+    INSERT INTO things_to_buy (thing) VALUES (?)
 """
 
 select_thing = """
-SELECT id, thing, completed
-FROM things_to_buy
+    SELECT id, thing, completed FROM things_to_buy
 """
 
 select_things_completed = """
-SELECT id, thing, completed
-FROM things_to_buy
-WHERE completed = 1
+    SELECT id, thing, completed FROM things_to_buy WHERE completed = 1
 """
 
 select_things_uncompleted = """
-SELECT id, thing, completed
-FROM things_to_buy
-WHERE completed = 0
+    SELECT id, thing, completed FROM things_to_buy WHERE completed = 0
 """
 
 update_thing = """
-UPDATE things_to_buy
-SET thing = ?
-WHERE id = ?
+    UPDATE things_to_buy SET thing = ? WHERE id = ?
 """
 
 update_thing_status = """
-UPDATE things_to_buy
-SET completed = ?
-WHERE id = ?
+    UPDATE things_to_buy SET completed = ? WHERE id = ?
 """
 
 delete_thing = """
-DELETE FROM things_to_buy
-WHERE id = ?
+    DELETE FROM things_to_buy WHERE id = ?
 """
 
 delete_completed_things = """
-DELETE FROM things_to_buy
-WHERE completed = 1
+    DELETE FROM things_to_buy WHERE completed = 1
 """

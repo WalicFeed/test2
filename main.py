@@ -18,7 +18,6 @@ def main(page: ft.Page):
             thing_input.value = ""
             load_things()
 
-
     thing_input = ft.TextField(label="Введите покупку:",expand=True, on_submit=add_thing)
     def load_things():
         thing_list.controls.clear()
@@ -26,17 +25,18 @@ def main(page: ft.Page):
             thing_list.controls.append(view_thing(
                     thing_id=thing_id,
                     thing_text=thing_text,
-                    completed=completed,
+                    completed=completed
                 )
             )
 
     def view_thing(thing_id, thing_text, completed):
         checkbox = ft.Checkbox(
             value=bool(completed),
-            on_change=lambda e: toggle_thing(thing_id=thing_id, is_completed=e.control.value,))
+            on_change=lambda e: toggle_thing(thing_id=thing_id, is_completed=e.control.value))
         thing_field = ft.TextField(read_only=True,value=thing_text,expand=True)
         def delete(e):
             main_db.delete_thing(thing_id)
+            load_things()
         delete_button = ft.IconButton(icon=ft.Icons.DELETE,on_click=delete)
         return ft.Row([checkbox,thing_field,delete_button]
         )
@@ -45,16 +45,12 @@ def main(page: ft.Page):
         main_db.toggle_thing(thing_id=thing_id,is_completed=is_completed)
         load_things()
 
-    def delete_thing(thing_id):
-        main_db.delete_thing(thing_id)
-        load_things()
-
     def set_filter(filter_value):
         nonlocal filter_type
         filter_type = filter_value
         load_things()
 
-    thing_button = ft.IconButton(icon=ft.Icons.ADD,on_click=add_thing,)
+    thing_button = ft.IconButton(icon=ft.Icons.ADD,on_click=add_thing)
 
     send_thing = ft.Row([thing_input,thing_button])
 
@@ -74,9 +70,8 @@ def main(page: ft.Page):
                 "Куплено",
                 on_click=lambda e: set_filter("completed"),
                 icon=ft.Icons.CHECK_BOX,
-            ),
-        ],
-        alignment=ft.MainAxisAlignment.SPACE_AROUND,
+            )
+        ],alignment=ft.MainAxisAlignment.SPACE_AROUND,
     )
 
     page.add(send_thing,filter_buttons,thing_list)
