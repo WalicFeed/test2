@@ -7,7 +7,7 @@ from db import queries
 def init_db():
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
-    cursor.execute(queries.tasks_table)
+    cursor.execute(queries.thing_table)
     conn.commit()
     conn.close()
 
@@ -15,48 +15,48 @@ def init_db():
 def add_thing(thing):
     cann = sqlite3.connect(path_db)
     cursor = cann.cursor()
-    cursor.execute(queries.insert_task, (thing,))
+    cursor.execute(queries.insert_thing, (thing,))
     cann.commit()
-    task_id = cursor.lastrowid
+    thing_id = cursor.lastrowid
     cann.close()
-    return task_id
+    return thing_id
 
 
-def get_tasks(filter_type="all"):
+def get_things(filter_type="all"):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
 
     if filter_type == "completed":
-        cursor.execute(queries.select_tasks_completed)
+        cursor.execute(queries.select_things_completed)
     elif filter_type == "uncompleted":
-        cursor.execute(queries.select_task_uncompleted)
+        cursor.execute(queries.select_things_uncompleted)
     else:
-        cursor.execute(queries.select_task)
+        cursor.execute(queries.select_thing)
 
-    tasks = cursor.fetchall()
+    things = cursor.fetchall()
     conn.close()
-    return tasks
+    return things
 
 
-def update_task(task_id, new_task):
+def update_thing(thing_id, new_thing):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
-    cursor.execute(queries.update_task, (new_task, task_id))
+    cursor.execute(queries.update_thing, (new_thing, thing_id))
     conn.commit()
     conn.close()
 
 
-def toggle_task(task_id, is_completed):
+def toggle_thing(thing_id, is_completed):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
-    cursor.execute(queries.update_task_status, (int(is_completed), task_id))
+    cursor.execute(queries.update_thing_status, (int(is_completed), thing_id))
     conn.commit()
     conn.close()
 
 
-def delete_task(task_id):
+def delete_thing(thing_id):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
-    cursor.execute(queries.delete_task, (task_id,))
+    cursor.execute(queries.delete_thing, (thing_id,))
     conn.commit()
     conn.close()
